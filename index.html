@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff8f2" />
+  <title>Pocket Pal — Save together</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Pocket Pal home">
+        <span class="brand-mark">✦</span>
+        <span>Pocket Pal</span>
+      </a>
+      <p class="sidebar-label">YOUR SPACE</p>
+      <nav class="nav-list">
+        <a class="nav-item active" href="#top"><span>⌂</span> My habitat</a>
+        <a class="nav-item" href="#goals"><span>♡</span> My goals</a>
+        <a class="nav-item" href="#activity"><span>↗</span> Activity</a>
+      </nav>
+      <div class="side-tip">
+        <span class="tip-sparkle">✧</span>
+        <p><strong>Small steps count.</strong><br />Every little save helps your pal grow.</p>
+      </div>
+      <div class="profile-card">
+        <div class="avatar">S</div>
+        <div><strong>Sophie</strong><small>Little saver</small></div>
+        <button class="dots" aria-label="Profile options">•••</button>
+      </div>
+    </aside>
+
+    <section class="content" id="top">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">TUESDAY, OCTOBER 8</p>
+          <h1>Good morning, Sophie <span class="wave">✦</span></h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" aria-label="Notifications">♧<span class="notification-dot"></span></button>
+          <button class="profile-mini"><span class="avatar small">S</span><span class="chevron">⌄</span></button>
+        </div>
+      </header>
+
+      <div class="dashboard-grid">
+        <section class="hero-card card">
+          <div class="hero-copy">
+            <div class="pill"><span class="status-dot"></span> LUNA IS HAPPY</div>
+            <h2>Let’s make her<br /><em>home cozy.</em></h2>
+            <p>Every time you save, Luna gets closer to a bigger, brighter habitat.</p>
+            <button class="primary-button" data-open-modal="money-modal">+ Log money</button>
+          </div>
+          <div class="pet-scene" aria-label="Luna, your pink pet, relaxing in her habitat">
+            <div class="sun-shape"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+            <div class="plant plant-left"><i></i><i></i><b></b></div>
+            <div class="plant plant-right"><i></i><i></i><b></b></div>
+            <div class="pet-shadow"></div>
+            <div class="pet"><div class="ear left"></div><div class="ear right"></div><div class="pet-body"><span class="eye e-left"></span><span class="eye e-right"></span><span class="blush b-left"></span><span class="blush b-right"></span><span class="mouth"></span><span class="pet-belly"></span></div></div>
+            <div class="ground"></div>
+            <div class="flower flower-one">✿</div><div class="flower flower-two">✿</div>
+          </div>
+        </section>
+
+        <section class="goal-card card" id="goals">
+          <div class="section-heading"><div><p class="eyebrow">CURRENT GOAL</p><h3>Cozy corner</h3></div><button class="edit-button" data-open-modal="goal-modal">Edit <span>↗</span></button></div>
+          <p class="muted">A little reading nook for Luna</p>
+          <div class="goal-number"><span id="saved-amount">$32</span><span class="goal-target">of <b id="goal-amount">$80</b></span></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-labels"><span id="progress-percent">40% saved</span><span id="remaining-amount">$48 to go</span></div>
+          <div class="goal-footer"><span class="mini-icon">⌁</span><span>Next unlock: <b>Sunny window</b></span><span class="lock">♢</span></div>
+        </section>
+
+        <section class="streak-card card">
+          <div class="streak-icon">☼</div><div><p class="eyebrow">SAVING STREAK</p><h3>4 days in a row!</h3><p class="muted">You’re on a roll, Sophie.</p></div><span class="streak-sparkle">✦</span>
+          <div class="week"><span class="done">M</span><span class="done">T</span><span class="today">W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+        </section>
+
+        <section class="habitat-card card">
+          <div class="section-heading"><div><p class="eyebrow">LUNA’S HABITAT</p><h3>Growing nicely</h3></div><span class="level-badge" id="level-badge">LEVEL 2</span></div>
+          <div class="habitat-preview"><div class="room-wall"></div><div class="room-floor"></div><div class="window"><span></span></div><div class="shelf"><i></i><i></i><i></i></div><div class="rug"></div><div class="tiny-pet"></div><div class="lamp"></div><div class="plant-pot"></div></div>
+          <div class="unlock-row"><span>✦</span><div><b id="next-unlock">Sunny window</b><small>Unlocks at $50 saved</small></div><div class="small-progress"><i id="unlock-progress"></i></div><b id="unlock-pct">64%</b></div>
+        </section>
+
+        <section class="activity-card card" id="activity">
+          <div class="section-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h3>Your little wins</h3></div><a class="view-link" href="#activity">View all <span>→</span></a></div>
+          <div class="activity-list" id="activity-list">
+            <div class="activity-row"><span class="activity-icon coin">✦</span><div><b>Saved for Cozy corner</b><small>Today, 9:14 AM</small></div><strong>+$5.00</strong></div>
+            <div class="activity-row"><span class="activity-icon heart">♡</span><div><b>Goal milestone reached</b><small>Yesterday, 4:20 PM</small></div><strong class="soft">40%</strong></div>
+            <div class="activity-row"><span class="activity-icon leaf">⌁</span><div><b>Habitat grew to Level 2</b><small>Oct 5, 11:02 AM</small></div><strong class="soft">✦</strong></div>
+          </div>
+        </section>
+      </div>
+      <footer class="footer-note"><span>Made with care for small dreams</span><span>☼</span><span>Private & just for you</span></footer>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="money-modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="money-title"><button class="close-modal" data-close-modal aria-label="Close">×</button><span class="modal-icon">✦</span><p class="eyebrow">A LITTLE WIN</p><h2 id="money-title">Log some money</h2><p class="modal-subtitle">Every amount helps Luna's home grow.</p><form id="money-form"><label for="money-input">Amount saved</label><div class="input-wrap"><span>$</span><input id="money-input" type="number" min="0.01" step="0.01" placeholder="0.00" required /></div><div class="quick-amounts"><button type="button" data-amount="1">+$1</button><button type="button" data-amount="5">+$5</button><button type="button" data-amount="10">+$10</button><button type="button" data-amount="20">+$20</button></div><button class="primary-button full" type="submit">Save it ✦</button></form></div></div>
+  <div class="modal-backdrop" id="goal-modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="goal-title"><button class="close-modal" data-close-modal aria-label="Close">×</button><span class="modal-icon pink">♡</span><p class="eyebrow">A NEW DREAM</p><h2 id="goal-title">Set a savings goal</h2><p class="modal-subtitle">Give your next habitat upgrade a name.</p><form id="goal-form"><label for="goal-name-input">Goal name</label><input id="goal-name-input" class="text-input" type="text" placeholder="e.g. Cozy corner" required /><label for="goal-target-input">Target amount</label><div class="input-wrap"><span>$</span><input id="goal-target-input" type="number" min="1" step="1" placeholder="80" required /></div><button class="primary-button full" type="submit">Set this goal ✦</button></form></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
