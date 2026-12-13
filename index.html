@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fff8f2" />
   <title>Pocket Pal — Save together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -25,21 +28,21 @@
         <p><strong>Small steps count.</strong><br />Every little save helps your pal grow.</p>
       </div>
       <div class="profile-card">
-        <div class="avatar">S</div>
-        <div><strong>Little saver</strong><small>Habitat keeper</small></div>
-        <button class="dots" aria-label="Profile options">•••</button>
+        <div class="avatar" id="sidebar-avatar">?</div>
+        <div><strong id="sidebar-name">Guest saver</strong><small id="sidebar-status">Create an account</small></div>
+        <button class="dots" aria-label="Open account menu" data-open-modal="account-modal">•••</button>
       </div>
     </aside>
 
     <section class="content" id="top">
       <header class="topbar">
         <div>
-          <p class="eyebrow">TUESDAY, OCTOBER 8</p>
-          <h1>Good morning, little saver <span class="wave">✦</span></h1>
+          <p class="eyebrow" id="today-label">TODAY</p>
+          <h1>Good morning, <span id="greeting-name">little saver</span> <span class="wave">✦</span></h1>
         </div>
         <div class="top-actions">
           <button class="icon-button" aria-label="Notifications">♧<span class="notification-dot"></span></button>
-          <button class="profile-mini"><span class="avatar small">S</span><span class="chevron">⌄</span></button>
+          <button class="profile-mini" data-open-modal="account-modal" aria-label="Open account"><span class="avatar small" id="top-avatar">?</span><span class="chevron">⌄</span></button>
         </div>
       </header>
 
@@ -49,7 +52,7 @@
             <div class="pill"><span class="status-dot"></span> LUNA IS HAPPY</div>
             <h2>Let’s make her<br /><em>home cozy.</em></h2>
             <p>Every time you save, Luna gets closer to a bigger, brighter habitat.</p>
-            <button class="primary-button" data-open-modal="money-modal">+ Log money</button>
+            <div class="hero-actions"><button class="primary-button" data-open-modal="money-modal">+ Log money</button><button class="secondary-button" data-open-modal="withdraw-modal">− Log out</button></div>
           </div>
           <div class="pet-scene" aria-label="Luna, your pink pet, relaxing in her habitat">
             <div class="sun-shape"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
@@ -72,23 +75,19 @@
         </section>
 
         <section class="streak-card card">
-          <div class="streak-icon">☼</div><div><p class="eyebrow">SAVING STREAK</p><h3>4 days in a row!</h3><p class="muted">You’re on a roll.</p></div><span class="streak-sparkle">✦</span>
-          <div class="week"><span class="done">M</span><span class="done">T</span><span class="today">W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+          <div class="streak-icon">☼</div><div><p class="eyebrow">SAVING STREAK</p><h3><span id="streak-count">0</span> days in a row!</h3><p class="muted" id="streak-message">Start your streak with a save today.</p></div><span class="streak-sparkle">✦</span>
+          <div class="week" id="week-days" aria-label="Savings activity for the last seven days"></div>
         </section>
 
         <section class="habitat-card card">
           <div class="section-heading"><div><p class="eyebrow">LUNA’S HABITAT</p><h3>Growing nicely</h3></div><span class="level-badge" id="level-badge">LEVEL 2</span></div>
-          <div class="habitat-preview"><div class="room-wall"></div><div class="room-floor"></div><div class="window"><span></span></div><div class="shelf"><i></i><i></i><i></i></div><div class="rug"></div><div class="tiny-pet"></div><div class="lamp"></div><div class="plant-pot"></div></div>
+          <div class="habitat-preview" id="habitat-preview"><div class="room-wall"></div><div class="room-floor"></div><div class="window"><span></span></div><div class="shelf"><i></i><i></i><i></i></div><div class="rug"></div><div class="tiny-pet"></div><div class="lamp"></div><div class="plant-pot"></div></div>
           <div class="unlock-row"><span>✦</span><div><b id="next-unlock">Sunny window</b><small>Unlocks at $50 saved</small></div><div class="small-progress"><i id="unlock-progress"></i></div><b id="unlock-pct">64%</b></div>
         </section>
 
         <section class="activity-card card" id="activity">
           <div class="section-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h3>Your little wins</h3></div><a class="view-link" href="#activity">View all <span>→</span></a></div>
-          <div class="activity-list" id="activity-list">
-            <div class="activity-row"><span class="activity-icon coin">✦</span><div><b>Saved for Cozy corner</b><small>Today, 9:14 AM</small></div><strong>+$5.00</strong></div>
-            <div class="activity-row"><span class="activity-icon heart">♡</span><div><b>Goal milestone reached</b><small>Yesterday, 4:20 PM</small></div><strong class="soft">40%</strong></div>
-            <div class="activity-row"><span class="activity-icon leaf">⌁</span><div><b>Habitat grew to Level 2</b><small>Oct 5, 11:02 AM</small></div><strong class="soft">✦</strong></div>
-          </div>
+          <div class="activity-list" id="activity-list"></div>
         </section>
       </div>
       <footer class="footer-note"><span>Made with care for small dreams</span><span>☼</span><span>Private & just for you</span></footer>
@@ -96,7 +95,10 @@
   </main>
 
   <div class="modal-backdrop" id="money-modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="money-title"><button class="close-modal" data-close-modal aria-label="Close">×</button><span class="modal-icon">✦</span><p class="eyebrow">A LITTLE WIN</p><h2 id="money-title">Log some money</h2><p class="modal-subtitle">Every amount helps Luna's home grow.</p><form id="money-form"><label for="money-input">Amount saved</label><div class="input-wrap"><span>$</span><input id="money-input" type="number" min="0.01" step="0.01" placeholder="0.00" required /></div><div class="quick-amounts"><button type="button" data-amount="1">+$1</button><button type="button" data-amount="5">+$5</button><button type="button" data-amount="10">+$10</button><button type="button" data-amount="20">+$20</button></div><button class="primary-button full" type="submit">Save it ✦</button></form></div></div>
+  <div class="modal-backdrop" id="withdraw-modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="withdraw-title"><button class="close-modal" data-close-modal aria-label="Close">×</button><span class="modal-icon pink">−</span><p class="eyebrow">MONEY OUT</p><h2 id="withdraw-title">Log money out</h2><p class="modal-subtitle">Record money you used or moved elsewhere.</p><form id="withdraw-form"><label for="withdraw-input">Amount withdrawn</label><div class="input-wrap"><span>$</span><input id="withdraw-input" type="number" min="0.01" step="0.01" placeholder="0.00" required /></div><button class="secondary-button full" type="submit">Log it</button></form></div></div>
   <div class="modal-backdrop" id="goal-modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="goal-title"><button class="close-modal" data-close-modal aria-label="Close">×</button><span class="modal-icon pink">♡</span><p class="eyebrow">A NEW DREAM</p><h2 id="goal-title">Set a savings goal</h2><p class="modal-subtitle">Give your next habitat upgrade a name.</p><form id="goal-form"><label for="goal-name-input">Goal name</label><input id="goal-name-input" class="text-input" type="text" placeholder="e.g. Cozy corner" required /><label for="goal-target-input">Target amount</label><div class="input-wrap"><span>$</span><input id="goal-target-input" type="number" min="1" step="1" placeholder="80" required /></div><button class="primary-button full" type="submit">Set this goal ✦</button></form></div></div>
+  <div class="modal-backdrop" id="account-modal" hidden><div class="modal account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title"><button class="close-modal" data-close-modal aria-label="Close">×</button><span class="modal-icon">♡</span><p class="eyebrow">YOUR POCKET PAL</p><h2 id="account-title">Make an account</h2><p class="modal-subtitle">Your game data stays on this device in local storage.</p><div class="account-tabs"><button type="button" class="account-tab active" data-account-mode="signup">Make an account</button><button type="button" class="account-tab" data-account-mode="login">Log in</button></div><form id="account-form"><label for="account-name">Display name</label><input id="account-name" class="text-input" type="text" placeholder="e.g. Alex" autocomplete="username" required /><label for="account-pin">Passcode</label><input id="account-pin" class="text-input" type="password" minlength="4" placeholder="4+ characters" autocomplete="new-password" required /><button class="primary-button full" type="submit" id="account-submit">Create account ✦</button></form><button class="text-button" id="logout-button" type="button" hidden>Log out of this account</button></div></div>
+  <div class="modal-backdrop" id="decay-modal" hidden><div class="modal warning-modal" role="dialog" aria-modal="true" aria-labelledby="decay-title"><span class="modal-icon warning">!</span><p class="eyebrow">A GENTLE HEADS-UP</p><h2 id="decay-title">Luna is missing you</h2><p class="modal-subtitle">You haven’t logged a save in a few days. If you keep resting, one cozy habitat detail will fade until you save again.</p><div class="warning-actions"><button class="primary-button" data-close-modal>Keep Luna cozy</button><button class="text-button" id="decay-confirm" type="button">Let one detail fade</button></div></div></div>
   <script src="script.js"></script>
 </body>
 </html>
